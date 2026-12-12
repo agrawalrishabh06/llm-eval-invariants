@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-invariants"
+version = "1.0.0"
+description = "Correctness invariants that detect silent failures and accuracy inflation in LLM and SLM classification benchmarks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Anonymous" }]
+keywords = [
+    "llm-evaluation",
+    "small-language-models",
+    "classification-benchmarks",
+    "correctness-invariants",
+    "silent-failures",
+    "lm-evaluation-harness",
+    "pytorch",
+    "banking77",
+    "clinc150",
+    "accuracy-inflation",
+    "reproducible-ml",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch==2.3.1",
+    "transformers==4.44.2",
+    "accelerate==0.33.0",
+    "bitsandbytes==0.43.3",
+    "datasets==2.19.2",
+    "pandas==2.2.2",
+    "numpy==1.26.4",
+    "scikit-learn==1.5.1",
+    "scipy==1.13.1",
+    "lm-eval==0.4.3",
+    "pytest==8.3.2",
+    "matplotlib==3.9.2",
+    "seaborn==0.13.2",
+    "pyyaml==6.0.2",
+]
+
+[project.optional-dependencies]
+cpu = [
+    "pytest==8.3.2",
+    "pyyaml==6.0.2",
+    "pandas==2.2.2",
+    "numpy==1.26.4",
+    "scikit-learn==1.5.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["invariants*", "defects*", "data*", "models*", "analysis*", "experiments*"]
+
+[tool.setuptools.package-data]
+data = ["fixtures/*.json"]
+experiments = ["*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["invariants"]
+pythonpath = ["."]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning"]

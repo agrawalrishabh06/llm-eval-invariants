@@ -1,0 +1,27 @@
+# Core LLM dependencies
+torch==2.3.1
+transformers==4.44.2
+accelerate==0.33.0
+bitsandbytes==0.43.3
+
+# Data handling
+datasets==2.19.2
+pandas==2.2.2
+numpy==1.26.4
+
+# Evaluation
+scikit-learn==1.5.1
+scipy==1.13.1
+
+# lm-evaluation-harness reproducer
+lm-eval==0.4.3
+
+# Testing
+pytest==8.3.2
+
+# Visualization (for banking77 confusion matrix only)
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# YAML config
+pyyaml==6.0.2

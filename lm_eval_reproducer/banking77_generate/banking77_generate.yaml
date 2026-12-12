@@ -1,0 +1,25 @@
+# banking77_generate.yaml — Custom lm-evaluation-harness task (Appendix C)
+#
+# This is the exact task config that demonstrates the silent-skip vulnerability.
+# The process_results function returns {"acc": None} on regex failure.
+# lm-eval's mean aggregator then filters None before averaging — silent skip.
+#
+# Copy this folder to lm_eval/tasks/ before running lm_eval.
+
+task: banking77_generate
+dataset_path: PolyAI/banking77
+dataset_name: null
+output_type: generate_until
+training_split: train
+test_split: test
+doc_to_text: "Intent of the following query: {{text}}\nIntent:"
+doc_to_target: "{{label_text}}"
+generation_kwargs:
+  max_gen_toks: 16
+  temperature: 0.0
+  do_sample: false
+process_results: !function utils.extract_intent_or_none
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true

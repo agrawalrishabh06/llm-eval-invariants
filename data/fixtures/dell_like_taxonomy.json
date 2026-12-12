@@ -1,0 +1,19 @@
+{
+  "labels": [
+    "BATTERY",
+    "BEEP_CODE",
+    "BOOT_FAILURE",
+    "CPU",
+    "DISK",
+    "DRIVER_ISSUE",
+    "GENERAL_RAID",
+    "INSUFFICIENT_INFORMATION",
+    "MEMORY",
+    "MOTHERBOARD",
+    "NETWORK",
+    "NO_POWER",
+    "OTHER",
+    "OVERHEATING",
+    "POWER_SUPPLY"
+  ]
+}

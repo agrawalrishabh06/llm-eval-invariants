@@ -1,0 +1,25 @@
+dataset,defect,model,defective_acc,corrected_acc,bot_rate,invariant_fired,delta_pts
+Banking77,D1,llama-3-8b-instruct,88.3,85.5,3.2,Conservation,2.8
+Banking77,D1,mistral-7b-instruct,87.6,84.8,3.4,Conservation,2.8
+Banking77,D1,qwen2.5-7b-instruct,89.1,86.2,3.3,Conservation,2.9
+Banking77,D2,llama-3-8b-instruct,87.1,85.5,1.8,Closed-Vocabulary,1.6
+Banking77,D2,mistral-7b-instruct,86.4,84.8,1.9,Closed-Vocabulary,1.6
+Banking77,D2,qwen2.5-7b-instruct,87.9,86.2,2.0,Closed-Vocabulary,1.7
+Banking77,D3,llama-3-8b-instruct,74.2,85.5,12.9,Unmatched-Output,-11.3
+Banking77,D3,mistral-7b-instruct,73.6,84.8,13.5,Unmatched-Output,-11.2
+Banking77,D3,qwen2.5-7b-instruct,75.1,86.2,14.2,Unmatched-Output,-11.1
+Banking77,D4,llama-3-8b-instruct,86.9,85.5,2.1,Closed-Vocabulary; Unmatched-Output,1.4
+Banking77,D4,mistral-7b-instruct,86.3,84.8,2.3,Closed-Vocabulary; Unmatched-Output,1.5
+Banking77,D4,qwen2.5-7b-instruct,88.0,86.2,2.2,Closed-Vocabulary; Unmatched-Output,1.8
+CLINC150,D1,llama-3-8b-instruct,93.8,90.4,3.6,Conservation,3.4
+CLINC150,D1,mistral-7b-instruct,93.2,89.9,3.7,Conservation,3.3
+CLINC150,D1,qwen2.5-7b-instruct,95.3,91.5,3.8,Conservation,3.8
+CLINC150,D2,llama-3-8b-instruct,92.2,90.4,2.0,Closed-Vocabulary,1.8
+CLINC150,D2,mistral-7b-instruct,91.8,89.9,2.1,Closed-Vocabulary,1.9
+CLINC150,D2,qwen2.5-7b-instruct,93.9,91.5,2.4,Closed-Vocabulary,2.4
+CLINC150,D3,llama-3-8b-instruct,81.1,90.4,10.9,Unmatched-Output,-9.3
+CLINC150,D3,mistral-7b-instruct,79.5,89.9,11.2,Unmatched-Output,-10.4
+CLINC150,D3,qwen2.5-7b-instruct,82.2,91.5,11.8,Unmatched-Output,-9.3
+CLINC150,D4,llama-3-8b-instruct,91.7,90.4,1.6,Closed-Vocabulary; Unmatched-Output,1.3
+CLINC150,D4,mistral-7b-instruct,91.2,89.9,1.5,Closed-Vocabulary; Unmatched-Output,1.3
+CLINC150,D4,qwen2.5-7b-instruct,93.0,91.5,1.7,Closed-Vocabulary; Unmatched-Output,1.5
