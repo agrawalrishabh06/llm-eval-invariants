@@ -28,7 +28,7 @@ def compute_delta(a_kept: float, a_dropped: float, drop_rate: float) -> float:
         Δ in percentage points.
 
     Examples:
-        Dell incident: compute_delta(0.846, 0.612, 0.145) ≈ 3.4
+        Enterprise production incident: compute_delta(0.846, 0.612, 0.145) ≈ 3.4
         Banking77:     compute_delta(0.883, 0.612, 0.129) ≈ 2.8
     """
     return drop_rate * (a_kept - a_dropped) * 100
@@ -78,10 +78,10 @@ def analyze_production_configs(csv_path: str) -> "pd.DataFrame":
 
 
 def main():
-    """Print Δ for the Dell and Banking77 incidents as a sanity check."""
-    dell_delta = compute_delta(0.846, 0.612, 0.145)
+    """Print Δ for the enterprise production and Banking77 incidents as a sanity check."""
+    enterprise_delta = compute_delta(0.846, 0.612, 0.145)
     b77_delta = compute_delta(0.883, 0.612, 0.129)
-    print(f"Dell incident Δ:     {dell_delta:.1f} pp (expected ~3.4)")
+    print(f"Enterprise production incident Δ: {enterprise_delta:.1f} pp (expected ~3.4)")
     print(f"Banking77 incident Δ: {b77_delta:.1f} pp (expected ~2.8)")
 
     appx_path = ROOT / "results" / "appendix_a_production.csv"

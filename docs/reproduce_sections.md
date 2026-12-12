@@ -13,9 +13,9 @@ pytest invariants/test_invariants.py -v
 
 Expected: all 23 tests pass.
 
-## §6.1 — Production Triage Incident (Dell)
+## §6.1 — Enterprise Production Incident
 
-**Cannot be reproduced** from this bundle. The Dell support-ticket data is
+**Cannot be reproduced** from this bundle. The enterprise support-ticket data is
 proprietary. The pre-computed numbers are in `results/appendix_a_production.csv`.
 
 To verify Equation 2 (Δ ≈ 3.4 pp) analytically:

@@ -1,7 +1,7 @@
 """
 defects/d1_silent_skip.py — D1: Silent skip on lookup mismatch.
 
-The Dell-incident defect pattern. A buggy harness drops unmatched predictions
+The enterprise production incident defect pattern. A buggy harness drops unmatched predictions
 from the denominator instead of counting them as wrong. The denominator
 shrinks silently, inflating accuracy.
 """

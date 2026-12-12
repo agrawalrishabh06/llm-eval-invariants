@@ -38,7 +38,7 @@ taxonomy is reachable via the normalizer + lookup table:
 - For every label `y` in `taxonomy`: `normalizer(y)` must be a key in `lookup_table`.
 - No two labels may normalize to the same key.
 
-**Why first:** If this fails, no inference time is wasted. The Dell incident
+**Why first:** If this fails, no inference time is wasted. The enterprise production incident
 would have been caught here at startup (the table had original-case keys but
 the normalizer lowercased + replaced underscores).
 

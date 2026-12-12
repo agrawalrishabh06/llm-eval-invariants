@@ -1,7 +1,7 @@
 # Note on Production Data
 
 The production triage incident reported in Section 6.1 of the paper
-used Dell internal support ticket data. This data cannot be released
+used enterprise internal support ticket data. This data cannot be released
 for reasons of customer privacy and competitive sensitivity, as
 documented in the paper's Limitations and Ethics Statement.
 
@@ -15,10 +15,10 @@ What IS reproducible from this bundle:
   via `lm_eval_reproducer/`
 
 What CANNOT be reproduced from this bundle alone:
-- Section 6.1 production triage numbers (requires Dell internal data)
+- Section 6.1 production triage numbers (requires enterprise internal data)
 - The exact fine-tuned checkpoint used in Section 6.2
 
-The synthetic Dell-like taxonomy (`data/fixtures/dell_like_taxonomy.json`)
+The synthetic enterprise taxonomy (`data/fixtures/enterprise_taxonomy.json`)
 mirrors the structural shape of the incident (15 categories, 4 labels
-with underscores) without containing any Dell-specific label names,
+with underscores) without containing any vendor-specific label names,
 customer data, or proprietary information.

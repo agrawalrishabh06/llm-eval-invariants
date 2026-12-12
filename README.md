@@ -71,7 +71,7 @@ This bundle provides the complete, self-contained reproducibility code for the p
 | **Equation 2** | Accuracy inflation formula Δ = r(a_k − a_d) | `invariants/metrics.py`, `analysis/compute_inflation.py` |
 | **Five defect classes** | D1–D5 failure modes with inject-able pipelines | `defects/` |
 | **24-cell injection study** | 3 models × 2 datasets × 4 defects | `experiments/run_injection_matrix.py` |
-| **Real incident reproducers** | Dell production triage (§6.1), Banking77 (§6.2), lm-eval (§6.4) | `experiments/`, `lm_eval_reproducer/` |
+| **Real incident reproducers** | Production incident triage (§6.1), Banking77 (§6.2), lm-eval (§6.4) | `experiments/`, `lm_eval_reproducer/` |
 | **D5 negative result** | Prompt-order permutation does NOT trigger invariants | `experiments/run_d5_negative.py` |
 
 ---
@@ -105,7 +105,7 @@ This bundle provides the complete, self-contained reproducibility code for the p
 │   └── fixtures/
 │       ├── banking77_labels.json      ← Offline Banking77 label list (77 labels)
 │       ├── clinc150_labels_inscope.json ← Offline CLINC150 label list (150 labels)
-│       └── dell_like_taxonomy.json    ← Dell-like synthetic taxonomy (15 labels)
+│       └── enterprise_taxonomy.json  ← Enterprise synthetic taxonomy (15 labels)
 │
 ├── models/                            ← Model loading and inference
 │   ├── __init__.py
@@ -116,7 +116,7 @@ This bundle provides the complete, self-contained reproducibility code for the p
 ├── defects/                           ← Five defect classes (§5)
 │   ├── __init__.py
 │   ├── d1_silent_skip.py              ← D1: silent row drop on lookup failure
-│   ├── d2_key_loss.py                 ← D2: normalization key loss (Dell root cause)
+│   ├── d2_key_loss.py                 ← D2: normalization key loss (production incident root cause)
 │   ├── d3_truncation.py               ← D3: decode budget too short for long labels
 │   ├── d4_vocab_drift.py              ← D4: lookup table built from renamed taxonomy
 │   └── d5_permutation.py             ← D5: prompt-order permutation (negative result)
@@ -148,7 +148,7 @@ This bundle provides the complete, self-contained reproducibility code for the p
 ├── results/                           ← Pre-populated result files
 │   ├── table5_full_24cells.csv        ← 24-cell injection study (§6.3)
 │   ├── table3_summary.csv             ← Injection study summary (§6.3)
-│   ├── appendix_a_production.csv      ← Dell production per-config results (§6.1)
+│   ├── appendix_a_production.csv      ← Production incident per-config results (§6.1)
 │   ├── appendix_b_injection.csv       ← Appendix B: full injection table
 │   ├── clean_baseline_fpr.csv         ← 30-run FPR baseline (§6.3)
 │   ├── d5_negative_result.csv         ← D5 negative result (30 runs)
@@ -171,16 +171,16 @@ This bundle provides the complete, self-contained reproducibility code for the p
 | `core.py` | ~200 | Defines `BOT` (non-None ⊥ sentinel), `ConservationViolation`, `ClosedVocabularyViolation`, and the three invariant functions: `assert_conservation`, `assert_closed_vocabulary`, `route_unmatched_to_bot` |
 | `wrapper.py` | ~185 | `invariant_enforcing_eval()` — Algorithm 1. Calls all three invariants in order: pre-flight Closed-Vocabulary check → generation loop → post-flight Conservation check → metrics |
 | `metrics.py` | ~146 | `accuracy()`, `macro_f1()`, `defective_accuracy()`, `inflation_delta()` (Equation 2) |
-| `test_invariants.py` | ~193 | 23 pytest tests across 6 test classes. Covers Dell-incident, Banking77-incident, BOT singleton, collision detection, and Equation 2 numeric checks |
+| `test_invariants.py` | ~193 | 23 pytest tests across 6 test classes. Covers the enterprise production incident, Banking77-incident, BOT singleton, collision detection, and Equation 2 numeric checks |
 
 ### `data/`
 
 | File | Description |
 |---|---|
 | `loaders.py` | `get_dataset(name)` — loads Banking77 (3,080 test rows) or CLINC150-plus (4,500 in-scope test rows) from HuggingFace. Asserts expected row counts. Requires network access to HuggingFace; it does not synthesize rows from the offline fixtures |
-| `taxonomies.py` | `BANKING77_LABELS` (77), `CLINC150_INSCOPE_LABELS` (150), `DELL_LIKE_TAXONOMY` (15). All have runtime `assert len == N` guards |
-| `normalizers.py` | `norm_identity`, `norm_strip_lower` (default), `norm_underscore_to_space` (**Dell-incident bug**), `norm_strip_punct` (HELM-style), `norm_banking77_bug` (**Banking77-incident bug — `.upper().strip()`**). All are idempotent by construction |
-| `fixtures/*.json` | Offline label lists shipped for inspection. Banking77: 77 labels; CLINC150: 150 in-scope labels; Dell-like: 15 labels with underscores. Canonical vocabularies used by the invariants live in `taxonomies.py` |
+| `taxonomies.py` | `BANKING77_LABELS` (77), `CLINC150_INSCOPE_LABELS` (150), `ENTERPRISE_TAXONOMY` (15). All have runtime `assert len == N` guards |
+| `normalizers.py` | `norm_identity`, `norm_strip_lower` (default), `norm_underscore_to_space` (**enterprise production incident bug**), `norm_strip_punct` (HELM-style), `norm_banking77_bug` (**Banking77-incident bug — `.upper().strip()`**). All are idempotent by construction |
+| `fixtures/*.json` | Offline label lists shipped for inspection. Banking77: 77 labels; CLINC150: 150 in-scope labels; Enterprise: 15 labels with underscores. Canonical vocabularies used by the invariants live in `taxonomies.py` |
 
 ### `models/`
 
@@ -226,7 +226,7 @@ Each file exports `apply_dN(...)` (inject the defect into a lookup table or pred
 
 | File | Description |
 |---|---|
-| `compute_inflation.py` | Reference implementation of Equation 2: `Δ = r × (a_k − a_d)`. Runs a sanity check: `inflation_delta(0.846, 0.612, 0.145) ≈ 3.4 pp` (Dell incident) |
+| `compute_inflation.py` | Reference implementation of Equation 2: `Δ = r × (a_k − a_d)`. Runs a sanity check: `inflation_delta(0.846, 0.612, 0.145) ≈ 3.4 pp` (enterprise production incident) |
 | `make_table3.py` | Reads `results/table3_summary.csv` → writes `results/table3_summary.tex` (booktabs LaTeX fragment) |
 | `make_table5.py` | Reads `results/table5_full_24cells.csv` → writes `results/table5_full_24cells.tex` (full LaTeX `table*` fragment) |
 | `make_appendix_tables.py` | Reads `results/appendix_a_production.csv` and `appendix_b_injection.csv` → writes `appendix_a.tex` and `appendix_b.tex` |
@@ -238,7 +238,7 @@ Each file exports `apply_dN(...)` (inject the defect into a lookup table or pred
 |---|---|---|
 | `table5_full_24cells.csv` | 24 | Main injection study: 3 models × 2 datasets × 4 defects. Columns: dataset, defect, model, defective_acc, corrected_acc, bot_rate, invariant_fired, delta_pts |
 | `table3_summary.csv` | 4 | Per-defect summary: max Δ and max ⊥ rate across all 6 cells per defect |
-| `appendix_a_production.csv` | 6 | Dell production per-config results: 3 models × 2 LoRA ranks (r=64, r=32) |
+| `appendix_a_production.csv` | 6 | Production incident per-config results: 3 models × 2 LoRA ranks (r=64, r=32) |
 | `appendix_b_injection.csv` | 24 | Appendix B full injection table (same content as table5) |
 | `clean_baseline_fpr.csv` | 30 | Clean baseline: 3 models × 2 datasets × 5 seeds. All conservation_fired=False, FPR=0.0% |
 | `d5_negative_result.csv` | 30 | D5 permutation: 3 models × 2 datasets × 5 permutation seeds. No invariant fires |
@@ -361,7 +361,7 @@ python analysis/validation.py
 
 | Pipeline | N | Dropped | Reported a_k | ⊥ as error | After fix | Dropped a_d | Δ |
 |---|---|---|---|---|---|---|---|
-| Dell production triage (§6.1) | 17,023 | 2,472 (14.5%) | 84.6% | 72.3% | 81.2% | 61.2% | **3.4 pp** |
+| Production incident triage (§6.1) | 17,023 | 2,472 (14.5%) | 84.6% | 72.3% | 81.2% | 61.2% | **3.4 pp** |
 | Banking77 pipeline (§6.2) | 3,080 | 399 (12.9%) | 88.3% | 76.9% | 85.5% | 66.7% | **2.8 pp** |
 
 ### Table 3 — Injection Study Summary
@@ -411,7 +411,7 @@ python analysis/validation.py
 
 > **Note on D3 Δ sign:** D3 truncation causes a _downward_ distortion (defective acc < corrected acc) because severely truncated outputs produce random short-string matches against wrong labels, depressing matched-row accuracy below the true baseline. Δ is negative, meaning the invariant-enforcing pipeline recovers the higher true accuracy.
 
-### Appendix A — Dell Production Per-Config Results
+### Appendix A — Production Incident Per-Config Results
 
 | Config | Dropped | Reported acc | Fixed acc | Δ | Reported F1 | Fixed F1 |
 |---|---|---|---|---|---|---|
@@ -587,14 +587,14 @@ CPU checks (`pytest`, `analysis/validation.py`, `analysis/compute_inflation.py`)
 | Table 2 (real incidents) | `results/appendix_a_production.csv` | — |
 | Table 3 (injection summary) | `results/table3_summary.csv` | `analysis/make_table3.py` |
 | Table 5 (24-cell results) | `results/table5_full_24cells.csv` | `analysis/make_table5.py` |
-| §6.1 Dell incident | `defects/d2_key_loss.py` | `apply_d2()`, `defective_pipeline_d2()` |
-| §6.1 Dell normalizer bug | `data/normalizers.py` | `norm_underscore_to_space()` |
+| §6.1 Enterprise production incident | `defects/d2_key_loss.py` | `apply_d2()`, `defective_pipeline_d2()` |
+| §6.1 Production incident normalizer bug | `data/normalizers.py` | `norm_underscore_to_space()` |
 | §6.2 Banking77 bug normalizer | `data/normalizers.py` | `norm_banking77_bug()` |
 | §6.3 injection study | `experiments/run_injection_matrix.py` | `main()` |
 | §6.4 lm-eval vulnerability | `lm_eval_reproducer/banking77_generate/utils.py` | `extract_answer()` |
 | §6.4 vulnerable line | lm-eval v0.4.3 `lm_eval/api/metrics.py:68` | list comprehension filter |
 | §6.5 D5 negative result | `experiments/run_d5_negative.py` | `main()` |
-| Appendix A (Dell per-config) | `results/appendix_a_production.csv` | — |
+| Appendix A (production per-config) | `results/appendix_a_production.csv` | — |
 | Appendix B (full injection) | `results/appendix_b_injection.csv` | — |
 
 ---
@@ -603,7 +603,7 @@ CPU checks (`pytest`, `analysis/validation.py`, `analysis/compute_inflation.py`)
 
 | Item | Reason | Fallback |
 |---|---|---|
-| Dell production support-ticket data (§6.1) | Proprietary — cannot be released | Pre-computed results in `results/appendix_a_production.csv` and analytical check via `analysis/compute_inflation.py` |
+| Production incident support-ticket data (§6.1) | Proprietary — cannot be released | Pre-computed results in `results/appendix_a_production.csv` and analytical check via `analysis/compute_inflation.py` |
 | Internal fine-tuned model checkpoints (§6.2) | Internal training pipeline | Public base model gives qualitatively identical defect behavior; exact numbers are in `results/table5_full_24cells.csv` |
 | lm-eval run log | Not included — run `bash lm_eval_reproducer/run_reproducer.sh` to generate it locally | Expected output: reported acc ≈ 89.47%, K ≈ 231 |
 

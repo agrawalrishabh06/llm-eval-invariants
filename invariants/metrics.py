@@ -110,7 +110,7 @@ def inflation_delta(
     Returns:
         Δ in percentage points.
 
-    Example (Dell incident): inflation_delta(0.846, 0.612, 0.145) ≈ 3.4
+    Example (enterprise production incident): inflation_delta(0.846, 0.612, 0.145) ≈ 3.4
     Example (Banking77):     inflation_delta(0.883, 0.612, 0.129) ≈ 2.8 (approx)
     """
     return drop_rate * (a_kept - a_dropped) * 100  # in percentage points
