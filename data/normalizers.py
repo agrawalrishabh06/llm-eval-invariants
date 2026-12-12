@@ -33,7 +33,7 @@ def norm_strip_lower(s: str) -> str:
 def norm_underscore_to_space(s: str) -> str:
     """Strip, lowercase, then replace underscores with spaces.
 
-    THE DELL-INCIDENT NORMALIZER. When the lookup table is built with
+    THE ENTERPRISE PRODUCTION INCIDENT NORMALIZER. When the lookup table is built with
     keys like "INSUFFICIENT_INFORMATION" but queries are normalized with
     this function, the key becomes "insufficient information" — which is
     not in the table, so lookup fails silently.

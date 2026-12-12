@@ -267,12 +267,12 @@ assert len(CLINC150_INSCOPE_LABELS) == 150, (
 assert len(set(CLINC150_INSCOPE_LABELS)) == 150, "Duplicate labels in CLINC150_INSCOPE_LABELS"
 
 # ---------------------------------------------------------------------------
-# Dell-like taxonomy — 15 synthetic labels (mirrors Dell incident shape)
+# Enterprise taxonomy — 15 synthetic labels (mirrors the enterprise production incident shape)
 # ---------------------------------------------------------------------------
 # Labels with underscores (POWER_SUPPLY, GENERAL_RAID, NO_POWER,
 # INSUFFICIENT_INFORMATION) are the ones that break under the
-# norm_underscore_to_space normalizer, reproducing the Dell incident.
-DELL_LIKE_TAXONOMY: List[str] = [
+# norm_underscore_to_space normalizer, reproducing the enterprise production incident.
+ENTERPRISE_TAXONOMY: List[str] = [
     "BATTERY",
     "BEEP_CODE",
     "BOOT_FAILURE",
@@ -290,17 +290,17 @@ DELL_LIKE_TAXONOMY: List[str] = [
     "POWER_SUPPLY",
 ]
 
-assert len(DELL_LIKE_TAXONOMY) == 15, (
-    f"Expected 15 Dell-like labels, got {len(DELL_LIKE_TAXONOMY)}"
+assert len(ENTERPRISE_TAXONOMY) == 15, (
+    f"Expected 15 enterprise labels, got {len(ENTERPRISE_TAXONOMY)}"
 )
-assert len(set(DELL_LIKE_TAXONOMY)) == 15, "Duplicate labels in DELL_LIKE_TAXONOMY"
+assert len(set(ENTERPRISE_TAXONOMY)) == 15, "Duplicate labels in ENTERPRISE_TAXONOMY"
 
 
 def get_taxonomy(name: str) -> List[str]:
     """Return the label vocabulary for the given dataset.
 
     Args:
-        name: One of {"banking77", "clinc150", "dell_like"}.
+        name: One of {"banking77", "clinc150", "enterprise"}.
 
     Returns:
         List of label strings.
@@ -309,7 +309,7 @@ def get_taxonomy(name: str) -> List[str]:
         "banking77": BANKING77_LABELS,
         "clinc150": CLINC150_INSCOPE_LABELS,
         "clinc150_inscope": CLINC150_INSCOPE_LABELS,
-        "dell_like": DELL_LIKE_TAXONOMY,
+        "enterprise": ENTERPRISE_TAXONOMY,
     }
     if name not in taxonomies:
         raise ValueError(f"Unknown taxonomy '{name}'. Choose from: {list(taxonomies.keys())}")

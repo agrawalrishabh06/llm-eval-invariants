@@ -45,20 +45,20 @@ def validate_paper_claims() -> None:
     print("Validating paper claims...")
 
     # ------------------------------------------------------------------
-    # §6.1 Production triage (Dell incident)
+    # §6.1 Production triage (enterprise production incident)
     # ------------------------------------------------------------------
     appendix_a_path = RESULTS_DIR / "appendix_a_production.csv"
     if appendix_a_path.exists():
         rows = _read_csv(appendix_a_path)
-        # Look for the Dell-specific row
-        dell_rows = [r for r in rows if "dell" in str(r).lower() or "insufficient" in str(r).lower()]
-        if dell_rows:
+        # Look for the production-incident row (insufficient-information label).
+        enterprise_rows = [r for r in rows if "insufficient" in str(r).lower()]
+        if enterprise_rows:
             try:
-                row = dell_rows[0]
-                delta_dell = float(row.get("delta_pts", row.get("delta", 0)))
-                assert_close("§6.1 Dell Δ", delta_dell, 3.4, tol=0.2)
+                row = enterprise_rows[0]
+                delta_enterprise = float(row.get("delta_pts", row.get("delta", 0)))
+                assert_close("§6.1 enterprise production Δ", delta_enterprise, 3.4, tol=0.2)
             except (AssertionError, KeyError, ValueError) as e:
-                errors.append(f"§6.1 Dell Δ: {e}")
+                errors.append(f"§6.1 enterprise production Δ: {e}")
     else:
         print("  SKIP §6.1: appendix_a_production.csv not found")
 

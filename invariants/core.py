@@ -89,7 +89,7 @@ def assert_conservation(
     Raises:
         ConservationViolation: If len(scored_predictions) != test_set_size.
 
-    This is the invariant that would have caught the Dell and Banking77
+    This is the invariant that would have caught the enterprise production and Banking77
     incidents: when rows are silently skipped, |P| < |D|.
     """
     n_pred = len(scored_predictions)
@@ -123,7 +123,7 @@ def assert_closed_vocabulary(
     Raises:
         ClosedVocabularyViolation: On unreachable labels or collisions.
 
-    Example failure (Dell incident): labels=["INSUFFICIENT_INFORMATION"],
+    Example failure (enterprise production incident): labels=["INSUFFICIENT_INFORMATION"],
     normalizer=norm_underscore_to_space, lookup_table={"INSUFFICIENT_INFORMATION": ...}.
     normalizer("INSUFFICIENT_INFORMATION") = "insufficient information", which is NOT
     a key in the table → ClosedVocabularyViolation raised at startup.

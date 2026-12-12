@@ -46,8 +46,8 @@ class TestClosedVocabulary:
         table = {"cat": "cat", "dog": "dog", "bird": "bird"}
         assert_closed_vocabulary(labels, _identity, table)  # should not raise
 
-    def test_unreachable_dell_incident(self):
-        """Dell-incident: INSUFFICIENT_INFORMATION + underscore-to-space → raises."""
+    def test_unreachable_enterprise_incident(self):
+        """Enterprise production incident: INSUFFICIENT_INFORMATION + underscore-to-space → raises."""
         labels = ["BATTERY", "INSUFFICIENT_INFORMATION", "NO_POWER"]
         table = {
             "BATTERY": "BATTERY",
@@ -141,8 +141,8 @@ class TestBotRouting:
 # Metrics tests
 # ---------------------------------------------------------------------------
 class TestInflationDecomposition:
-    def test_dell_numbers(self):
-        """Equation 2 reproduces ~3.4 points for the Dell incident."""
+    def test_enterprise_numbers(self):
+        """Equation 2 reproduces ~3.4 points for the enterprise production incident."""
         # §6.1: drop_rate=14.5%, a_kept=84.6%, a_dropped=61.2%
         delta = inflation_delta(0.846, 0.612, 0.145)
         assert abs(delta - 3.4) < 0.15, f"Expected ~3.4, got {delta:.4f}"

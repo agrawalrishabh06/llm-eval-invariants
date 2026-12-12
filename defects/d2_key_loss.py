@@ -5,7 +5,7 @@ A normalization step makes labels unreachable because the lookup table was built
 with raw label strings as keys but model outputs are normalized before lookup.
 When normalizer(label) != label (e.g., underscore-to-space), the key is lost.
 
-This is the structural root cause of the Dell incident.
+This is the structural root cause of the enterprise production incident.
 """
 from __future__ import annotations
 
@@ -27,15 +27,15 @@ def apply_d2(
     Args:
         taxonomy: The canonical label list.
         normalizer: The normalizer applied to model outputs. Default is
-            norm_underscore_to_space (the Dell-incident normalizer).
+            norm_underscore_to_space (the enterprise production incident normalizer).
 
     Returns:
         Tuple (defective_table, unreachable_labels):
           - defective_table: {original_label: original_label} (original keys)
           - unreachable_labels: set of labels for which normalizer(label) != label
 
-    Example (Dell-like taxonomy with norm_underscore_to_space):
-        apply_d2(DELL_LIKE_TAXONOMY) returns all 15 labels as unreachable,
+    Example (enterprise taxonomy with norm_underscore_to_space):
+        apply_d2(ENTERPRISE_TAXONOMY) returns all 15 labels as unreachable,
         because norm_underscore_to_space also lowercases. Since the defective
         table has uppercase keys ("BATTERY", "CPU", …), even "BATTERY" →
         "battery" fails lookup. In a real incident the table keys would be
