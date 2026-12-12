@@ -1,0 +1,5 @@
+defect,invariant_fired,max_delta_pts,max_bot_rate_pct
+D1,Conservation; Unmatched-Output,3.8,3.8
+D2,Closed-Vocabulary,2.4,2.4
+D3,Unmatched-Output Accounting,11.3,14.2
+D4,Closed-Vocabulary; Unmatched-Output,1.8,2.3

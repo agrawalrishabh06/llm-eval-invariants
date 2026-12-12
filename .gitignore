@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.installed.cfg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test, type-check, and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Model weights, checkpoints, and Hugging Face caches
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.gguf
+checkpoints/
+wandb/
+models--*/
+.huggingface/
+**/huggingface/
+
+# Cloned lm-evaluation-harness (created by setup.sh)
+lm-evaluation-harness/
+
+# Generated artifacts. Frozen paper CSVs under results/ stay tracked.
+results/logs/*
+!results/logs/.gitkeep
+results/*.tex
+results/*.png
+results/banking77_incident.csv
+lm_eval_reproducer/output/

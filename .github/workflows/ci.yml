@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  cpu-tests:
+    name: CPU unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install \
+            "pytest==8.3.2" \
+            "pyyaml==6.0.2" \
+            "pandas==2.2.2" \
+            "numpy==1.26.4" \
+            "scikit-learn==1.5.1"
+
+      - name: Syntax-check Python packages
+        run: python -m compileall -q -f invariants defects data models analysis experiments lm_eval_reproducer
+
+      - name: Import packages from the repository root
+        run: |
+          python - << 'PY'
+          import importlib
+          import importlib.util
+          import pathlib
+          import sys
+
+          sys.path.insert(0, ".")
+          modules = [
+              "invariants",
+              "invariants.core",
+              "invariants.metrics",
+              "invariants.wrapper",
+              "defects",
+              "data",
+              "data.loaders",
+              "data.normalizers",
+              "data.taxonomies",
+              "models",
+              "models.loader",
+              "models.generate",
+              "models.prompts",
+              "analysis",
+              "analysis.validation",
+              "analysis.compute_inflation",
+              "analysis.make_table3",
+              "analysis.make_table5",
+              "analysis.make_appendix_tables",
+              "experiments",
+              "experiments.run_injection_matrix",
+              "experiments.run_clean_baseline",
+              "experiments.run_d5_negative",
+              "experiments.run_banking77_incident",
+          ]
+          for name in modules:
+              importlib.import_module(name)
+              print(f"imported {name}")
+
+          utils_path = pathlib.Path("lm_eval_reproducer/banking77_generate/utils.py")
+          spec = importlib.util.spec_from_file_location("banking77_generate_utils", utils_path)
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          assert callable(module.extract_intent_or_none)
+          print(f"loaded {utils_path}")
+          PY
+
+      - name: Run invariant unit tests
+        run: python -m pytest invariants/test_invariants.py -v
+
+      - name: Validate bundled paper claims
+        run: python analysis/validation.py
+
+      - name: Check the Equation 2 sanity script
+        run: python analysis/compute_inflation.py

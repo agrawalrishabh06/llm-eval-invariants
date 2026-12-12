@@ -1,0 +1,45 @@
+# experiment_config.yaml — Centralized hyperparameters for all experiments.
+# Changing a value here changes it everywhere. To try max_new_tokens: 32,
+# change the single line below.
+
+models:
+  - name: llama-3-8b-instruct
+    hf_path: meta-llama/Meta-Llama-3-8B-Instruct
+    quantization: nf4
+  - name: mistral-7b-instruct
+    hf_path: mistralai/Mistral-7B-Instruct-v0.3
+    quantization: nf4
+  - name: qwen2.5-7b-instruct
+    hf_path: Qwen/Qwen2.5-7B-Instruct
+    quantization: nf4
+
+generation:
+  temperature: 0.0
+  do_sample: false
+  max_new_tokens: 16
+  batch_size: 8
+
+datasets:
+  banking77:
+    hf_path: PolyAI/banking77
+    split: test
+    expected_n: 3080
+  clinc150:
+    hf_path: clinc_oos
+    config: plus
+    split: test
+    inscope_filter: true
+    expected_n: 4500
+
+seeds:
+  clean_baseline: [0, 1, 2, 3, 4]
+  d5_permutation: [0, 1, 2, 3, 4]
+
+defect_configs:
+  d1_silent_skip: {}
+  d2_key_loss:
+    normalizer: norm_underscore_to_space
+  d3_truncation:
+    max_new_tokens: 5
+  d4_vocab_drift:
+    n_renames: 5
